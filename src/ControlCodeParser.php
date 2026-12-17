@@ -46,7 +46,8 @@ class ControlCodeParser extends EventEmitter implements ReadableStreamInterface
         $this->input = $input;
 
         if (!$this->input->isReadable()) {
-            return $this->close();
+            $this->close();
+            return;
         }
 
         $this->input->on('data', array($this, 'handleData'));
