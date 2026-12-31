@@ -353,6 +353,17 @@ class ControlCodeParserTest extends TestCase
         $this->assertFalse($this->parser->isReadable());
     }
 
+    public function testEmitsErrorAndClosesWhenDataEventHasInvalidType()
+    {
+        $this->parser->on('data', $this->expectCallableNever());
+        $this->parser->on('error', $this->expectCallableOnceWith(new \UnexpectedValueException('Expected stream to emit string, but got array')));
+        $this->parser->on('close', $this->expectCallableOnce());
+
+        $this->input->emit('data', array(array()));
+
+        $this->assertFalse($this->parser->isReadable());
+    }
+
     public function testEmitsEndEventAndCloses()
     {
         $this->parser->on('end', $this->expectCallableOnce());
